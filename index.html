@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CPU Scheduling Lab</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Operating Systems</p>
+          <h1>CPU Scheduling Lab</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false">
+            <span class="toggle-track" aria-hidden="true">
+              <span class="toggle-knob"></span>
+            </span>
+            <span id="themeLabel">Dark mode</span>
+          </button>
+          <div class="status-pill" id="statusPill">Ready</div>
+        </div>
+      </header>
+
+      <section class="layout">
+        <aside class="panel controls-panel" aria-label="Scheduler controls">
+          <div class="panel-title-row">
+            <h2>Scheduler</h2>
+          </div>
+
+          <label class="field">
+            <span>Algorithm</span>
+            <select id="algorithmSelect">
+              <option value="fcfs">FCFS</option>
+              <option value="sjf">SJF</option>
+              <option value="srtf">SRTF</option>
+              <option value="priority">Priority</option>
+              <option value="rr">Round Robin</option>
+            </select>
+          </label>
+
+          <div class="control-grid">
+            <label class="field">
+              <span>Processes</span>
+              <input id="processCount" type="number" min="1" max="12" value="5" />
+            </label>
+
+            <label class="field" id="quantumField">
+              <span>Quantum</span>
+              <input id="timeQuantum" type="number" min="1" max="20" value="2" />
+            </label>
+          </div>
+
+          <div class="button-row">
+            <button class="button secondary" id="applyCountButton" type="button">Apply</button>
+            <button class="button secondary" id="sampleButton" type="button">Sample</button>
+          </div>
+
+          <div class="button-row">
+            <button class="button primary" id="runButton" type="button">Run</button>
+            <button class="button secondary" id="addProcessButton" type="button">Add process</button>
+          </div>
+        </aside>
+
+        <section class="panel process-panel" aria-label="Process input table">
+          <div class="panel-title-row">
+            <h2>Processes</h2>
+            <span class="table-note">Lower priority number runs first</span>
+          </div>
+
+          <div class="table-wrap">
+            <table class="process-table">
+              <thead>
+                <tr>
+                  <th>Process</th>
+                  <th>Arrival</th>
+                  <th>Burst</th>
+                  <th>Priority</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="processTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <section class="metrics-grid" id="metricsGrid" aria-label="Scheduling metrics"></section>
+
+      <section class="panel chart-panel" aria-label="Gantt chart">
+        <div class="panel-title-row chart-title-row">
+          <h2>Gantt Chart</h2>
+          <span class="table-note">Computed timeline for the selected algorithm</span>
+        </div>
+
+        <div class="gantt-scroll">
+          <div class="gantt-track" id="ganttTrack"></div>
+          <div class="gantt-axis" id="ganttAxis"></div>
+        </div>
+      </section>
+
+      <section class="panel diagram-panel" aria-label="Process timeline diagram">
+        <div class="panel-title-row">
+          <h2>Process Diagram</h2>
+          <span class="table-note">Each row shows when a process owns the CPU</span>
+        </div>
+        <div class="diagram-scroll">
+          <div class="timeline-diagram" id="timelineDiagram"></div>
+        </div>
+      </section>
+
+      <section class="panel results-panel" aria-label="Process results">
+        <div class="panel-title-row">
+          <h2>Process Results</h2>
+        </div>
+
+        <div class="table-wrap">
+          <table class="results-table">
+            <thead>
+              <tr>
+                <th>Process</th>
+                <th>Arrival</th>
+                <th>Burst</th>
+                <th>Completion</th>
+                <th>Turnaround</th>
+                <th>Waiting</th>
+                <th>Response</th>
+              </tr>
+            </thead>
+            <tbody id="resultsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
